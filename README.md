@@ -21,6 +21,12 @@ Keyboard: `⌥T` tasks · `⌥C` calendar · `⌥B` bookmarks · `⌘K` search �
 3. Click **Load unpacked** and select this folder.
 4. Open a new tab, click **⚙**, and connect your accounts (below).
 
+## Run it as a website (Vercel)
+
+Import this repo in Vercel with the **Other** framework preset and no build command. Pick the branch that has `vercel.json`.
+
+The website keeps its data in that browser only and doesn't sync with the extension: move it with **⚙ → Back up** and **Restore**. Bookmarks and the Dia new-tab redirect need the extension. Notion and Calendar requests pass through `api/`, so your deployment sees your Notion token and calendar link while relaying them; it doesn't store them.
+
 ## Connect your accounts
 
 **Notion tasks**

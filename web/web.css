@@ -1,0 +1,2 @@
+/* Website only: a page can't read bookmarks or change Dia's start page. */
+.web .rail-btn[data-open="bookmarks"], .web #bookmarks, .web label:has(input[name="newTabTakeover"]) { display: none !important; }
