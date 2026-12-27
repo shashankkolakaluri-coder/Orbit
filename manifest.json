@@ -2,8 +2,8 @@
   "key": "MIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEAtM8aj4XEo2x8Qss55zB3m56Ap5UZHMTTcl0ZpK6JOV0GIgS/xmCdVNk91Zm+ggAQ8ait3VpKna5mXAK3wYG8FVdVTJY2xe+QyiWyACodfOZcL469DeWiHkiyiaTKG6oC7f3DaEp2PL0FyYPGHtBq/79xCtsoNOn+Nic2y+1OJ51+us9HwQ6mdO8enU761lnbt1v1PkSLZ9Z3LhnDXn8AskrT1tMXkuzw+dqgT261PSPBV+T8TubXvDTcEyHeGL2HaGesEkuFRgx3jpoKfIHO4iAlJZ+3yAF132/k7oJtgJT3uU5hia+CMv7UkKN5xl9Lt4KeRj8UU3oMEXQX8U5OoQIDAQAB",
   "manifest_version": 3,
   "name": "Orbit",
-  "version": "2.13.0",
-  "description": "New tab: clock, search, and pop-out Habits, Tasks and Calendar.",
+  "version": "2.14.0",
+  "description": "New tab: clock, search, and one habit to start, pop-out Tasks and Calendar.",
   "chrome_url_overrides": {
     "newtab": "newtab.html"
   },

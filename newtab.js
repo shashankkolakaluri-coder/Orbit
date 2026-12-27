@@ -1,6 +1,6 @@
 import { parseIcsUrls, renderNativeCalendar } from "./calendar.js";
 import { pageIdFromUrl, renderNativeNotion } from "./notion.js";
-import { initHabits, migrateLog, HABIT_COLORS, OLD_HABIT_COLORS } from "./habits.js";
+import { initJustStart } from "./juststart/view.js";
 import { initSearch } from "./search.js";
 import { initSheets } from "./sheets.js";
 import { initBookmarks } from "./bookmarks.js";
@@ -18,8 +18,6 @@ const DEFAULTS = {
     notionUrl: "",
     calendarUrl: "",
   },
-  habits: [],      // [{ id, name, identity, emoji, color, goal, created }]
-  habitLog: {},    // { "YYYY-MM-DD": { habitId: count } }
 };
 
 let state = {};
@@ -45,23 +43,10 @@ async function load() {
   const s = await chrome.storage.local.get(Object.keys(DEFAULTS));
   state = {
     config: { ...DEFAULTS.config, ...s.config },
-    habits: s.habits ?? [],
-    habitLog: migrateLog(s.habitLog),
   };
   if (state.config.calendarUrl === OLD_CAL_DEFAULT) state.config.calendarUrl = "";
   // One-time cleanup: SAT tracker was removed in v1.6
   chrome.storage.local.remove("sat");
-  // Upgrade habits from the old plain list
-  state.habits.forEach((h, i) => {
-    h.color ??= HABIT_COLORS[i % HABIT_COLORS.length];
-    for (const oldList of OLD_HABIT_COLORS) {        // move older default colors onto the current palette
-      const i2 = oldList.indexOf(h.color);
-      if (i2 >= 0) { h.color = HABIT_COLORS[i2]; break; }
-    }
-    h.goal ??= 1;
-    delete h.archived; // Archive/History removed in v1.8
-    h.created ??= Object.keys(state.habitLog).filter((k) => state.habitLog[k][h.id]).sort()[0] || dayKey();
-  });
   if (!state.config.notionSeeded) {
     if (!state.config.notionUrl) state.config.notionUrl = SEED_NOTION_URL;
     state.config.notionSeeded = true;
@@ -88,9 +73,6 @@ function tick() {
   clock.replaceChildren(parts[0], ...(parts[1] ? [em] : []));
   $("#date").textContent = now.toLocaleDateString([], { weekday: "long", month: "long", day: "numeric" });
 }
-
-// ---------- habits (see habits.js) ----------
-let habitsUI;
 
 // ---------- embeds ----------
 function renderFrame(name, url, emptyMsg) {
@@ -217,7 +199,7 @@ form.addEventListener("submit", () => {
 });
 
 // ---------- backup / restore ----------
-const BACKUP_KEYS = ["habits", "habitLog", "config", "appShortcuts"];
+const BACKUP_KEYS = ["justStart", "habits", "habitLog", "config", "appShortcuts"]; // habits, habitLog: the old tracker
 
 $("#backup-export").addEventListener("click", async () => {
   const data = await chrome.storage.local.get(BACKUP_KEYS);
@@ -233,7 +215,7 @@ $("#backup-export").addEventListener("click", async () => {
   a.click();
   setTimeout(() => URL.revokeObjectURL(a.href), 5000);
   await chrome.storage.local.set({ lastBackup: dayKey() });
-  $("#backup-status").textContent = `Backed up ${data.habits?.length || 0} habits and ${Object.keys(data.habitLog || {}).length} days of history.`;
+  $("#backup-status").textContent = `Backed up ${Object.keys(data.justStart?.log || {}).length} counted days and your settings.`;
 });
 
 $("#backup-import").addEventListener("click", () => $("#backup-file").click());
@@ -243,35 +225,35 @@ $("#backup-file").addEventListener("change", async (e) => {
   if (!file) return;
   try {
     const data = JSON.parse(await file.text());
-    if (data.app !== "home-dashboard" || !Array.isArray(data.habits)) throw new Error("not a dashboard backup");
-    const days = Object.keys(data.habitLog || {}).length;
-    if (!confirm(`Restore ${data.habits.length} habits and ${days} days of history from ${data.exported?.slice(0, 10) || "backup"}?\nThis replaces your current habits.`)) return;
+    if (data.app !== "home-dashboard" || !(data.justStart?.habit || Array.isArray(data.habits))) throw new Error("not a dashboard backup");
+    if (!confirm(`Restore the backup from ${data.exported?.slice(0, 10) || "an unknown date"}?\nThis replaces your current habit and settings.`)) return;
     const cur = await chrome.storage.local.get("config");
     const config = { ...(data.config || {}), notionToken: cur.config?.notionToken || "" }; // keep this install's token
-    await chrome.storage.local.set({ habits: data.habits, habitLog: migrateLog(data.habitLog), config, ...(data.appShortcuts ? { appShortcuts: data.appShortcuts } : {}) });
-    $("#backup-status").textContent = `Restored ${data.habits.length} habits and ${days} days of history.`;
+    const restored = { config };
+    for (const key of ["justStart", "habits", "habitLog", "appShortcuts"]) if (data[key]) restored[key] = data[key];
+    await chrome.storage.local.set(restored);
+    $("#backup-status").textContent = "Restored.";
   } catch (err) {
     $("#backup-status").textContent = `Couldn't restore: ${err.message}`;
   }
 });
 
 // ---------- boot ----------
-function renderAll() { habitsUI.render(); renderEmbeds(); }
+function renderAll() { renderEmbeds(); }
 
 // Keep multiple open tabs in sync
 chrome.storage.onChanged.addListener(async (changes, area) => {
   if (area !== "local") return;
   if (Object.keys(changes).every((k) => k === "calCache" || k === "notionCache")) return; // our own cache writes
   await load();
-  habitsUI?.render();
   renderEmbeds();
 });
 
-// Re-render at midnight so checkboxes reset for the new day
+// Re-render the calendar at midnight
 let lastDay = dayKey();
 setInterval(() => {
   tick();
-  if (dayKey() !== lastDay) { lastDay = dayKey(); habitsUI?.render(); renderCalendar(true); }
+  if (dayKey() !== lastDay) { lastDay = dayKey(); renderCalendar(true); }
 }, 15000);
 
 // Refresh calendar every 5 min (also updates past/current highlighting)
@@ -283,6 +265,7 @@ document.addEventListener("visibilitychange", () => {
   if (document.visibilityState === "visible" && state.config.notionToken) renderNotion(true);
 });
 
+initJustStart(); // first, so it never waits on Notion or the calendar
 initSearch();
 initBookmarks();
 initShortcuts();
@@ -291,6 +274,5 @@ initSheets();
 (async () => {
   tick();
   await load();
-  habitsUI = initHabits({ getState: () => state, save });
   renderAll();
 })();

@@ -1,18 +1,18 @@
 # 🪐 Orbit
 
-**Orbit turns every new tab into a personal command center: your Notion tasks, Google Calendar, habit streaks and bookmarks at a glance, so a moment of distraction becomes a moment of focus.**
+**Orbit turns every new tab into a personal command center: your Notion tasks, Google Calendar, one habit to start and bookmarks at a glance, so a moment of distraction becomes a moment of focus.**
 
 Orbit is a Chrome / Chromium browser extension (works in Chrome and the Dia browser) that replaces the new tab page with a clock, a search bar and a spinning Saturn, plus side buttons that open:
 
 | | |
 |---|---|
-| **Habits** | Atoms-style tracker. Press and hold to complete, daily goals, "never miss twice" streaks |
+| **Just Start** | One habit, shown in its time window: a two-minute timer and the last 14 days. No streaks |
 | **Tasks** | Your Notion page drawn as a notepad. Checking a box updates Notion instantly |
 | **Calendar** | Live 3-day or 30-day view of Google Calendar (recurring events and time zones handled) |
 | **Bookmarks** | Browse folders, search everything, open with a click |
 | **Shortcuts** | One-click buttons that run Apple Shortcuts (macOS) |
 
-Keyboard: `⌥H` habits · `⌥T` tasks · `⌥C` calendar · `⌥B` bookmarks · `⌘K` search · `Esc` close
+Keyboard: `⌥T` tasks · `⌥C` calendar · `⌥B` bookmarks · `⌘K` search · `Esc` close
 
 ## Install (developer mode)
 
@@ -52,7 +52,7 @@ There are no accounts and no servers. Everything (habits, settings, tokens) is s
 manifest.json     extension config
 newtab.html/.css  page layout and theme (background, Saturn, glass UI)
 newtab.js         startup, settings, backup/restore
-habits.js         habit tracker
+juststart/        the habit screen: logic.js, store.js, view.js (tests in tests/)
 notion.js         Notion notepad view
 calendar.js       3-day / 30-day calendar
 bookmarks.js      bookmarks browser

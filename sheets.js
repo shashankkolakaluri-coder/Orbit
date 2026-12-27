@@ -1,8 +1,8 @@
-// Side buttons that open Habits / Tasks / Calendar as large boxes on top of the page.
+// Side buttons that open Tasks / Calendar / Bookmarks as large boxes on top of the page.
 // Each button also shows a live one-line summary.
 
-const IDS = ["habits", "notion", "calendar", "bookmarks"];
-const KEYS = { h: "habits", t: "notion", c: "calendar", b: "bookmarks" };
+const IDS = ["notion", "calendar", "bookmarks"];
+const KEYS = { t: "notion", c: "calendar", b: "bookmarks" };
 
 export function initSheets() {
   const backdrop = document.getElementById("sheet-backdrop");
@@ -48,8 +48,8 @@ export function initSheets() {
       if (document.activeElement === bm && bm.value) { bm.value = ""; bm.dispatchEvent(new Event("input")); e.preventDefault(); return; }
       e.preventDefault(); close(); return;
     }
-    // ⌥/Alt + H/T/C/B works anywhere (even while typing in the Ask box).
-    // Plain H/T/C/B works when you're not typing. e.code is used because ⌥+letter types symbols on a Mac.
+    // ⌥/Alt + T/C/B works anywhere (even while typing in the Ask box).
+    // Plain T/C/B works when you're not typing. e.code is used because ⌥+letter types symbols on a Mac.
     const letter = /^Key([A-Z])$/.exec(e.code)?.[1]?.toLowerCase();
     const id = letter && KEYS[letter];
     if (!id || e.metaKey || e.ctrlKey) return;
@@ -57,17 +57,8 @@ export function initSheets() {
   });
 
   // ---- summaries on the buttons ----
-  const habitsVal = document.getElementById("rail-habits");
   const notionVal = document.getElementById("rail-notion");
   const calVal = document.getElementById("rail-calendar");
-
-  const syncHabits = () => {
-    const t = document.getElementById("habit-progress").textContent.trim();
-    habitsVal.textContent = t || "Add a habit";
-    habitsVal.classList.toggle("good", document.getElementById("habit-progress").classList.contains("all"));
-  };
-  new MutationObserver(syncHabits).observe(document.getElementById("habit-progress"), { childList: true, characterData: true, subtree: true, attributes: true });
-  syncHabits();
 
   const syncNotion = () => {
     const c = document.querySelector("#notion .np-count");

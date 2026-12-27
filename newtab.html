@@ -4,23 +4,10 @@
   <meta charset="UTF-8" />
   <title>New Tab</title>
   <link rel="stylesheet" href="newtab.css" />
+  <link rel="stylesheet" href="juststart/juststart.css" />
 </head>
 <body>
   <main id="canvas">
-    <!-- Habits (opens from the side button) -->
-    <section class="panel" id="habits">
-      <div class="panel-head">
-        <h2>Habits</h2>
-        <div class="tools">
-          <span id="habit-toast"></span>
-          <span id="habit-progress" class="muted"></span>
-          <button class="icon-btn" id="habit-add" title="New habit">+</button>
-        </div>
-      </div>
-      <div id="habit-list"></div>
-      <div class="atom-hint muted">Hold a circle to complete · hold again to undo</div>
-    </section>
-
     <!-- Center: clock + ask box -->
     <section id="center">
       <!-- Centerpiece: Saturn. Blue planet blends with the sky; vivid orange rings pop. -->
@@ -103,11 +90,6 @@
 
   <!-- Side buttons: each opens its box on top of the page -->
   <nav id="rail">
-    <button class="rail-btn" data-open="habits" title="Habits (⌥H)">
-      <span class="rail-ico"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><circle cx="12" cy="12" r="3.5"/></svg></span>
-      <span class="rail-txt"><span class="rail-lbl">Habits</span><span class="rail-val" id="rail-habits">–</span></span>
-      <kbd>⌥H</kbd>
-    </button>
     <button class="rail-btn" data-open="notion" title="Tasks (⌥T)">
       <span class="rail-ico"><svg viewBox="0 0 24 24"><rect x="4" y="4" width="16" height="16" rx="3"/><path d="m8.5 12.5 2.5 2.5 4.5-5"/></svg></span>
       <span class="rail-txt"><span class="rail-lbl">Tasks</span><span class="rail-val" id="rail-notion">–</span></span>
@@ -148,7 +130,7 @@
           <button type="button" id="backup-import">⬆ Restore…</button>
           <input type="file" id="backup-file" accept="application/json,.json" hidden />
         </div>
-        <small id="backup-status">Saves your habits and full history to a file. Your Notion token isn't included.</small>
+        <small id="backup-status">Saves your Just Start habit, old habit history and settings to a file. Your Notion token isn't included.</small>
       </div>
       <label class="row">
         <input name="newTabTakeover" type="checkbox" />
@@ -156,36 +138,6 @@
       </label>
       <div class="actions">
         <button value="cancel" type="button" id="settings-cancel">Cancel</button>
-        <button value="save" class="primary">Save</button>
-      </div>
-    </form>
-  </dialog>
-
-  <dialog id="habit-dialog">
-    <form method="dialog" id="habit-dialog-form">
-      <h2>New habit</h2>
-      <label>Habit
-        <input name="habitName" placeholder="e.g. Read 10 pages" maxlength="40" required />
-      </label>
-      <label>So I can become…
-        <input name="identity" placeholder="e.g. a reader" maxlength="40" />
-        <small>Each completion is a vote for the person you want to become.</small>
-      </label>
-      <div class="row2">
-        <label>Emoji
-          <input name="emoji" placeholder="📚" maxlength="4" />
-        </label>
-        <label>Times per day
-          <input name="goal" type="number" min="1" max="10" value="1" />
-        </label>
-      </div>
-      <label>Color
-        <div class="swatches"></div>
-      </label>
-      <div class="actions">
-        <button type="button" id="habit-delete" class="danger" hidden title="Erase habit and all its history">Delete</button>
-        <span style="flex:1"></span>
-        <button type="button" id="habit-cancel">Cancel</button>
         <button value="save" class="primary">Save</button>
       </div>
     </form>

@@ -1,0 +1,71 @@
+@font-face { font-family: "Space Grotesk"; font-weight: 400; src: url("../fonts/space-grotesk-latin-400-normal.woff2") format("woff2"); font-display: swap; }
+@font-face { font-family: "Space Grotesk"; font-weight: 500; src: url("../fonts/space-grotesk-latin-500-normal.woff2") format("woff2"); font-display: swap; }
+@font-face { font-family: "Space Grotesk"; font-weight: 700; src: url("../fonts/space-grotesk-latin-700-normal.woff2") format("woff2"); font-display: swap; }
+
+#js-root { --blue: #8ccbf5; --orange: #ff6a2b; --ink: #101820; font-family: "Space Grotesk", system-ui, sans-serif; }
+#js-root:empty { display: none; }
+#js-root.js-full { position: fixed; inset: 0; z-index: 80; overflow: auto; background: var(--blue); color: var(--ink); }
+#js-root button, #js-root input, #js-root summary { font: 500 16px/1.2 "Space Grotesk", system-ui, sans-serif; }
+#js-root button { cursor: pointer; border: 2px solid var(--ink); border-radius: 8px; background: transparent; color: var(--ink); padding: 12px 20px; }
+#js-root button.js-primary { background: var(--ink); color: #fff; }
+#js-root :focus-visible { outline: 3px solid var(--ink); outline-offset: 3px; }
+#js-root .js-link { border: 0; padding: 0; text-decoration: underline; text-underline-offset: 3px; }
+
+#js-root header, .js-hero, .js-bottom > * { width: min(100%, 1240px); margin-inline: auto; padding-inline: 48px; }
+#js-root header { display: flex; justify-content: space-between; align-items: center; padding-block: 24px; }
+#js-root header strong { font-size: 20px; font-weight: 700; }
+#js-root nav { display: flex; align-items: center; gap: 24px; }
+#js-root nav > button { border: 0; padding: 0; }
+.js-current { font-weight: 700; text-decoration: underline; text-underline-offset: 6px; }
+.js-menu { position: relative; }
+.js-menu summary { list-style: none; cursor: pointer; padding: 4px 8px; }
+.js-menu summary::-webkit-details-marker { display: none; }
+.js-menu div { position: absolute; right: 0; top: 32px; display: grid; gap: 4px; padding: 8px; width: 220px; background: #fff; border: 2px solid var(--ink); border-radius: 8px; z-index: 2; }
+#js-root .js-menu button { border: 0; text-align: left; padding: 8px; }
+
+.js-now { min-height: 100%; display: flex; flex-direction: column; }
+.js-top { flex: 1 1 auto; display: flex; flex-direction: column; }
+.js-hero { flex: 1; display: grid; grid-template-columns: 3fr 2fr; gap: 48px; align-items: center; padding-bottom: 32px; }
+.js-line { font-size: 22px; margin: 0; }
+.js-action { font-size: clamp(48px, 6vw, 82px); line-height: 1.05; font-weight: 700; margin: 16px 0; text-wrap: balance; overflow-wrap: anywhere; }
+.js-clock { font-variant-numeric: tabular-nums; }
+.js-buttons { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 32px; }
+.js-lamp svg { display: block; width: 100%; max-width: 320px; margin-inline: auto; }
+.js-bottom { background: #fff; padding-block: 24px; }
+.js-facts { display: flex; justify-content: space-between; gap: 16px; flex-wrap: wrap; font-size: 18px; }
+.js-squares { display: grid; grid-template-columns: repeat(14, 40px); gap: 8px; list-style: none; margin-block: 16px 0; }
+.js-squares li { height: 40px; border: 2px solid var(--ink); border-radius: 4px; }
+.js-squares .done { background: var(--orange); }
+.js-squares .today { border-width: 4px; }
+.js-squares .empty { border: 2px dashed #8a929b; }
+.js-yesterday { margin-block: 12px 0; }
+
+.js-setup { min-height: 100%; }
+.js-form { width: min(100%, 560px); margin: 0 auto; padding: 0 20px 48px; display: grid; gap: 16px; }
+.js-form h1 { font-size: 40px; margin: 0; }
+.js-form label { display: grid; gap: 4px; font-weight: 500; }
+#js-root .js-form input:not([type="checkbox"]) { width: 100%; border: 2px solid var(--ink); border-radius: 8px; background: #fff; color: var(--ink); padding: 12px; }
+#js-root .js-form input::placeholder { color: #55606b; }
+.js-times { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+.js-form fieldset { border: 0; padding: 0; margin: 0; display: flex; gap: 8px; flex-wrap: wrap; }
+.js-form legend { font-weight: 500; margin-bottom: 4px; }
+.js-form fieldset label { position: relative; }
+.js-form fieldset input { position: absolute; inset: 0; margin: 0; opacity: 0; cursor: pointer; }
+.js-form fieldset span { display: grid; place-items: center; width: 40px; height: 40px; border: 2px solid var(--ink); border-radius: 8px; }
+.js-form fieldset input:checked + span { background: var(--ink); color: #fff; }
+.js-form fieldset input:focus-visible + span { outline: 3px solid var(--ink); outline-offset: 3px; }
+.js-form .js-buttons { margin-top: 0; }
+.js-error { margin: 0; font-weight: 700; }
+.js-error:empty { display: none; }
+
+.js-quiet { flex: none; height: 48px; display: flex; align-items: center; padding: 0 16px; background: #fff; color: var(--ink); border-radius: 8px; }
+#js-root .js-quiet button { max-width: 100%; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; text-decoration: none; }
+body.js-quiet-on #open-settings { top: 76px; }
+
+@media (max-width: 700px) {
+  #js-root header, .js-hero, .js-bottom > * { padding-inline: 20px; }
+  .js-hero { grid-template-columns: 1fr; }
+  .js-lamp { display: none; }
+  .js-buttons { flex-direction: column; }
+  .js-squares { grid-template-columns: repeat(7, 1fr); }
+}
